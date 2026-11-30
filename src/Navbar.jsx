@@ -2,6 +2,16 @@ import React from 'react'
 import {NavLink} from 'react-router-dom'
 
 export default function Navbar() {
+
+  const token = localStorage.getItem("token");
+  const roles = localStorage.getItem("roles");
+
+  function doLogout(){
+    localStorage.clear();
+    alert("Logged out successfully!!");
+    window.location.href="/"; // to relaod entire page
+  }
+
   return (
     <nav className="navbar navbar-expand-lg " 
           style={{ backgroundColor:"#650259"}} data-bs-theme="dark">
@@ -18,16 +28,55 @@ export default function Navbar() {
                     {/* <a className="nav-link active" aria-current="page" href="/">Home</a> */}
                     <NavLink className="nav-link "  to={"/"}>Home</NavLink>
                   </li>
-                  <li className="nav-item">
+                  
+                  {
+                    !token && 
+                    <>
+                      <li className="nav-item">
+                        {/* <a className="nav-link" href="/login">Login</a> */}
+                        <NavLink className="nav-link" to={"/login"}>Login</NavLink>
+                      </li>
+                      <li className="nav-item">
+                        {/* <a className="nav-link" 
+                        href="/register">Register</a> */}
+                        <NavLink className="nav-link" 
+                        to={"/register"}>Register</NavLink>
+                      </li>
+                    </>
+                  }
+                  {
+                    token &&
+                    <li className="nav-item">
                     {/* <a className="nav-link" href="/login">Login</a> */}
-                    <NavLink className="nav-link" to={"/login"}>Login</NavLink>
-                  </li>
-                  <li className="nav-item">
-                    {/* <a className="nav-link" 
-                    href="/register">Register</a> */}
-                    <NavLink className="nav-link" 
-                    to={"/register"}>Register</NavLink>
-                  </li>
+                    <button className="nav-link" onClick={doLogout}>Logout</button>
+                    </li>                  
+                  }
+                  {
+                    roles?.includes("USER") && 
+                    <>
+                      <li className="nav-item">
+                        <NavLink className="nav-link" >My Cart</NavLink>
+                      </li> 
+                      <li className="nav-item">
+                        <NavLink className="nav-link" >My Orders</NavLink>
+                      </li> 
+                      <li className="nav-item">
+                        <NavLink className="nav-link" >Edit Profile</NavLink>
+                      </li> 
+                    </>
+                  }
+                  {
+                    roles?.includes("ADMIN") && 
+                    <>
+                      <li className="nav-item">
+                        <NavLink className="nav-link" >Add Product</NavLink>
+                      </li> 
+                      <li className="nav-item">
+                        <NavLink className="nav-link" >Dashboard</NavLink>
+                      </li> 
+                    </>
+                  }
+
                   <li className="nav-item">
                     {/* <a className="nav-link" href="/aboutus">About US</a> */}
                     <NavLink className="nav-link" to={"/aboutus"}>About US</NavLink>

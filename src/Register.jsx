@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
 
 export default function Register() {
   const {register, handleSubmit, formState:{errors}} = useForm({
@@ -10,17 +10,27 @@ export default function Register() {
     }
   });
   const [error, setError] = useState(null);
+  const navigate = useNavigate();
  
+  // handleSubmit - formSate - valid then it will call doRegister
+  // by passing the json object (formData)
+  // event.preventDefault()
+  // register() -- registers difderent types of user inputs - defines the name and onChange handler for all input tags
+
   function doRegister(formData){
     setError(null);
     console.log(formData); 
     if(formData.password === formData.confirmPassword){
       // backend request for regstration
+      // backend request(promise) - resolved - registration successful --> Login page
+      alert("Registered Successfully!!");
+      navigate("/login");
+      // if rejected (in case of duplicate email )
+      // setError("Registration failed!! Kindly use different email address");
     }  
     else{
       setError("Password and confirm password must be same");
-    }    
-    // navigate to login 
+    }     
   }
 
   return (

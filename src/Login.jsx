@@ -1,21 +1,28 @@
 import React, { useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
 
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const navigate = useNavigate();
 
   function doLogin(){
     event.preventDefault(); // stop the reloading of form
     const loginData = {email, password};
     console.log(loginData);  
     // send api request - fetch
-    // response --> jwtToken  -- if not received , then error handling
-    // if not received, login successful
+    // if fetch is resolved, response --> jwtToken  
+    // 
+    localStorage.setItem("token","recived jwt token-from server");
+    localStorage.setItem("roles","ROLE_USER,ROLE_ADMIN");
+    window.location.href="/";
+    //-- if not received , then error handling
+    // if not received, login unsuccessful
     // localstorage 
     // decode the token to get - id, username, roles, email
     // localstorage 
     // home page
+    
   }
 
   function updateEmail(){
