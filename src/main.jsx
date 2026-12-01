@@ -13,6 +13,7 @@ import AboutUs from './AboutUs.jsx'
 import ContactUs from './ContactUs.jsx'
 import ErrorPage from './ErrorPage.jsx'
 import Details from './Details.jsx'
+import { ThemeProvider } from './ThemeContext.jsx'
 
 const routerArray = createBrowserRouter([
     {
@@ -35,7 +36,12 @@ createRoot(document.getElementById('root')).render(
     // <App />
   // </StrictMode>,
 
-  <RouterProvider router={routerArray}>
-    <App />
-  </RouterProvider >
+  // <RouterProvider router={routerArray}>
+  //   <App />
+  // </RouterProvider >
+
+  // Theme context code
+  <ThemeProvider >
+    <RouterProvider router={routerArray} />
+  </ThemeProvider>
 )

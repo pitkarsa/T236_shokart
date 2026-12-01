@@ -1,7 +1,18 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import {NavLink} from 'react-router-dom'
+import { ThemeContext } from './ThemeContext';
 
 export default function Navbar() {
+
+  // context code
+  const myContext = useContext(ThemeContext);
+  console.log(myContext); // {}
+  
+  function updateTheme(){
+    const newTheme = myContext.theme === 'dark'? 'light':'dark';
+    myContext.setTheme(newTheme);
+  }
+  // end of context
 
   const token = localStorage.getItem("token");
   const roles = localStorage.getItem("roles");
@@ -13,7 +24,7 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="navbar navbar-expand-lg " 
+    <nav className="navbar navbar-expand-lg " onClick={updateTheme}
           style={{ backgroundColor:"#650259"}} data-bs-theme="dark">
             <div className="container-fluid">
               {/* <a className="navbar-brand" href="/">ShopKart_6</a> */}

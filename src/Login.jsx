@@ -1,7 +1,20 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
+import { ThemeContext } from './ThemeContext';
 
 export default function Login() {
+
+   // context code
+    // const myContext = useContext(ThemeContext);
+    // console.log(myContext);  // {theme:'dark'}
+
+    // destructuring the context
+   const { theme } = useContext(ThemeContext);
+   console.log(theme); // dark
+   
+    // end of context
+
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
