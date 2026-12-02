@@ -14,6 +14,7 @@ import ContactUs from './ContactUs.jsx'
 import ErrorPage from './ErrorPage.jsx'
 import Details from './Details.jsx'
 import { ThemeProvider } from './ThemeContext.jsx'
+import MemoEx from './MemoEx.jsx'
 
 const routerArray = createBrowserRouter([
     {
@@ -25,7 +26,8 @@ const routerArray = createBrowserRouter([
         { path:'register', element: <Register />},
         { path:'aboutus', element : <AboutUs /> },
         { path:'contactus', element: <ContactUs /> },
-        { path: 'details/:pid', element: <Details /> }
+        { path: 'details/:pid', element: <Details /> },
+        {path: 'memo', element: <MemoEx /> }
       ]
       // errorElement : <ErrorPage />
     }    

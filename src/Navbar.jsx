@@ -1,6 +1,7 @@
 import React, { useContext } from 'react'
 import {NavLink} from 'react-router-dom'
 import { ThemeContext } from './ThemeContext';
+import './Navbar.css'
 
 export default function Navbar() {
 
@@ -12,6 +13,11 @@ export default function Navbar() {
     const newTheme = myContext.theme === 'dark'? 'light':'dark';
     myContext.setTheme(newTheme);
   }
+
+  // first way - using style json 
+  // const myStyle = myContext.theme === 'light' ?
+  // { color:"black", backgroundColor:"white"} :
+  // { color:"white", backgroundColor:"black"} ;
   // end of context
 
   const token = localStorage.getItem("token");
@@ -23,9 +29,20 @@ export default function Navbar() {
     window.location.href="/"; // to relaod entire page
   }
 
+  console.log("rendering navbar.."+myContext.theme);
+  
   return (
-    <nav className="navbar navbar-expand-lg " onClick={updateTheme}
-          style={{ backgroundColor:"#650259"}} data-bs-theme="dark">
+    <nav 
+    // second way, using css file and dynamically setting the classname and data-bs-theme
+    className={myContext.theme === 'light' ?
+      "navbar navbar-expand-lg light-theme" :
+      "navbar navbar-expand-lg dark-theme" }
+      data-bs-theme={myContext.theme }
+       onClick={updateTheme}
+          // first way
+          // style={{ backgroundColor:"#650259"}}         className = "navbar navbar-expand-lg" data-bs-theme="dark"
+          // style= {myStyle}
+          >
             <div className="container-fluid">
               {/* <a className="navbar-brand" href="/">ShopKart_6</a> */}
               <NavLink className="navbar-brand" 
@@ -98,6 +115,9 @@ export default function Navbar() {
                     <NavLink className="nav-link" 
                     to={"/contactus"}>Contact Us</NavLink>
                   </li>
+                  <li className="nav-item">
+                        <NavLink className="nav-link" to="/memo" >useMemo Ex</NavLink>
+                      </li>
                 </ul>
                 {/* <form className="d-flex" role="search">
                   <input className="form-control me-2" type="search" placeholder="Search" aria-label="Search" />

@@ -42,7 +42,9 @@ export default function Login() {
     // console.log(event);
     setEmail(event.target.value);
   }
-
+  
+  console.log("login comp rendered..."+theme);
+  
   return (
     <div className='col-4 mx-auto my-3 border rounded shadow p-3'>
       <form>

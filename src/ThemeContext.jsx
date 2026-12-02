@@ -14,7 +14,6 @@ export function ThemeProvider(props){
     return (
         <ThemeContext.Provider value={{ theme, setTheme }} >
             {props.children}
-        </ThemeContext.Provider>
-        
+        </ThemeContext.Provider>        
     )
 }
